@@ -29,7 +29,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     function signupClick() {
       dataLayer.push({
-        event: "signup_click"
+        event: "track",
+        event_name: "signup_click"
       });
       alert("Signup click event sent");
     }
@@ -40,7 +41,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       dataLayer.push({
         event: "identify",
-        email: email
+        traits: {
+              email: email
+        }
       });
 
       alert("Identify event sent");
@@ -48,3 +51,4 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </script>
 </body>
 </html>
+
