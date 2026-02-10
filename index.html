@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+      <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5VXQ62H9');</script>
+<!-- End Google Tag Manager -->
+  <title>Composable CDP POC</title>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VXQ62H9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <h1>Composable CDP POC</h1>
+
+  <button onclick="signupClick()">Sign Up</button>
+
+  <form onsubmit="identifyUser(event)">
+    <input type="email" id="email" placeholder="Email" required />
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function signupClick() {
+      dataLayer.push({
+        event: "signup_click"
+      });
+      alert("Signup click event sent");
+    }
+
+    function identifyUser(e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+
+      dataLayer.push({
+        event: "identify",
+        email: email
+      });
+
+      alert("Identify event sent");
+    }
+  </script>
+</body>
+</html>
